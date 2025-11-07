@@ -1,0 +1,198 @@
+@charset "UTF-8";
+/* 全体レイアウト */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: repeating-linear-gradient(
+      -45deg,
+      #fff 0 50px,
+      rgb(254, 244, 209) 50px 100px
+    );
+	background-size: 141px 141px;
+	animation: stripeMove 2s linear infinite;
+    height: 100vh;
+}
+@keyframes stripeMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -141px; /* 動く距離を調整 */
+  }
+  
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #00AAFF;
+  transition: all 0.3s ease;
+}
+
+header img {
+  padding: 25px 25px;
+  width: 900px;
+  height: 300px;
+  transition: all .1s;
+}
+
+header nav {
+  position: absolute;
+  right: 25px;
+  transition: bottom .1s;
+  bottom: 20px;
+}
+header nav ul {
+  display: flex;
+  list-style: none; /* 点を消す */
+  gap: 20px;        /* 項目の間の余白 */
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+  font-size: 1.5em;
+}
+
+header nav a {
+  text-decoration: none; /* 下線を消す */
+  color: white;          /* 好きな色に */
+  font-size: 1.2em;
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: yellow;         /* ホバー時の色 */
+}
+
+
+header.small img {
+  padding: 5px;
+  width: 450px;
+  height: 150px;
+}
+
+header.small nav {
+  bottom: 10px;
+}
+
+main{
+  margin-top: 350px;/* ヘッダー分調整 */
+  height: 100vh;
+  height: 100vh;
+   /* 背景の下に何かを表示したい場合はここで指定 */
+   background: url('img/bg.jpg') center/cover no-repeat; 
+   position: relative;
+}
+main::before {
+  z-index: 1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    250deg,             /* 斜めの角度（右上がり） */
+    #FFABC5 0%,         /* 左下の赤 */
+    #FFABC5 48%,        /* 赤の幅 */
+    transparent 48%,    /* ここから透明 */
+    transparent 90%,    /* 中央は透明 */
+    #FFABC5 90%,        /* 右上の赤開始 */
+    #FFABC5 100%        /* 赤の終わり */
+  );
+  pointer-events: none; /* 背景クリック操作を邪魔しない */
+}
+.container {
+  display: flex;
+  height: 100vh; /* 画面全体を使う */
+}
+
+/* 左：スライドショー部分 */
+.slideshow {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  margin-left: 10%;
+}
+
+.slide {
+  position: absolute;
+  margin: 10% 0% 0% 15%;
+  height: 92%;
+  opacity: 0;
+  transition: opacity 1.5s ease;/* フェード切替 */
+}
+
+.slide.active {
+  opacity: 1;/* 表示中のスライドだけ見える */
+}
+/* キャラ切替アイコン部分 */
+.character-icons {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  gap: 10px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+/*  opacity: 0.6;*/
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.icon.active {
+
+  opacity: 1;
+}
+/* 右：プロフィール部分 */
+.profile {
+  z-index: 3;
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.6);
+  margin: 5% 10% 5% 10%;
+}
+
+.profile h1 {
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+.profile h2{
+	font-size: 5em;
+	font-weight: bold;
+	padding-bottom: 3%;
+ }
+.profile p {
+	margin:1% ;
+	font-size: 2em;
+}
+
+.anchor {
+  scroll-margin-top: 200px; /* ヘッダーの高さに合わせて調整 */
+}
+.ran{
+	margin: 0;
+	position: relative;
+	z-index: 2;
+	min-height: 100vh;
+	background: url(../img/k_up.png)no-repeat right/contain;
+}
+.word{
+	margin: 0;
+	position: relative;
+	z-index: 2;
+	min-height: 100vh;
+	background: url(../img/k_word.png)no-repeat left/contain;
+		
+}

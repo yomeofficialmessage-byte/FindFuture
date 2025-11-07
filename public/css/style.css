@@ -1,0 +1,238 @@
+@charset "UTF-8";
+
+body {
+  overflow-y: scroll;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: repeating-linear-gradient(
+      -45deg,
+      #fff 0 50px,
+      rgb(254, 244, 209) 50px 100px
+    );
+	background-size: 141px 141px;
+	animation: stripeMove 2s linear infinite;
+    min-height: 100vh;
+	
+}
+@keyframes stripeMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -141px; /* 動く距離を調整 */
+  }
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #00AAFF;
+  transition: all 0.3s ease;
+}
+
+header img {
+  padding: 25px 25px;
+  width: 900px;
+  height: 300px;
+  transition: all .1s;
+}
+
+header nav {
+  position: absolute;
+  right: 25px;
+  transition: bottom .1s;
+  bottom: 20px;
+}
+header nav ul {
+  display: flex;
+  list-style: none; /* 点を消す */
+  gap: 20px;        /* 項目の間の余白 */
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+  font-size: 1.5em;
+}
+
+header nav a {
+  text-decoration: none; /* 下線を消す */
+  color: white;          /* 好きな色に */
+  font-size: 1.2em;
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: yellow;         /* ホバー時の色 */
+}
+
+
+header.small img {
+  padding: 5px;
+  width: 450px;
+  height: 150px;
+}
+
+header.small nav {
+  bottom: 10px;
+}
+
+main{
+  margin-top: 400px;/* ヘッダー分調整 */
+  text-align: center;
+}
+#slide{
+	position:relative;
+	overflow:hidden;
+	height:500px;
+	width: 100%;
+}
+
+#slide ul{
+	position:absolute;
+	width:300%;
+/*	left: 0;*/
+	display: flex;
+}
+
+#slide li{
+	float:left;
+	width:100%;
+	list-style-type:none;
+}
+
+button{
+	opacity:.6;
+	transition:opacity .2s;
+	border:none;
+	background:none;
+}
+
+button:focus{
+	outline:none;
+}
+
+button:hover{
+	opacity:1;
+}
+
+#prevBtn{
+	position:absolute;
+	top:225px;
+	left:100px;
+}
+
+#nextBtn{
+	position:absolute;
+	top:225px;
+	right:100px;
+}
+
+.character-icons {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  gap: 10px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+/*  opacity: 0.6;*/
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.icon.active {
+
+  opacity: 1;
+}
+
+section{
+	margin:0% 25%;
+	padding: 2%;
+	background-color: rgba(240, 248, 255, 0.6);
+}
+
+h2{
+	font-size: 3em;
+	font-weight: bold;
+	margin:1% 1% 2% 1%;
+}
+p{
+	margin:1% ;
+	font-size: 1.5em;
+}
+h3{
+	font-size: 1.9em;
+}
+.anchor {
+  scroll-margin-top: 200px; /* ヘッダーの高さに合わせて調整 */
+}
+
+.form-label {
+    align-items: center;
+    color: #4b3f30;
+}
+
+.form-input {
+    margin-top: 10px;
+    padding-left: 1em;
+    padding-right: 1em;
+    border-radius: 6px; /* 角を丸く */
+    height: 48px;
+    width: 100%;
+    max-width: 410px; /* 最大サイズ */
+    background: #f0e5d4;
+    font-size: 18px;
+}
+
+.form-label.message-label { 
+    margin-top: 8px;
+    margin-bottom: auto;
+}
+
+/* テキスト */
+#messageTextarea { 
+    margin-top: 10px;
+    padding-left: 1em;
+    padding-right: 1em;
+    border-radius: 6px; /* 角を丸く */
+    height: 100px;
+    width: 100%;
+    max-width: 410px; /* 最大サイズ */
+    background: #f0e5d4;
+    font-size: 18px;
+}
+
+/* 送信ボタン */
+#Form-Btn { 
+    border-radius: 6px; /* 角を丸く */
+    margin-top: 32px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    width: 280px;
+    display: block;
+    letter-spacing: 0.05em; /* 文字間の隙間 */
+    background: #00AAFF;
+    color: #fff;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* アラートメッセージ*/
+p.alert{
+	font-size:0.7em;
+	font-weight:normal;
+	color:#DC2900;
+}
